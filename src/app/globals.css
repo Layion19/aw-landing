@@ -1,0 +1,263 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ========== Base / Fond ========== */
+html, body { height: 100%; width: 100%; max-width: 100%; overflow-x: hidden; }
+body{
+  margin:0;
+  background-color: #0b2a6b;
+  background-image: radial-gradient(
+    farthest-corner at 50% 30%,
+    #60a5fa 0%,
+    #2563eb 60%,
+    #1e3a8a 100%
+  );
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  background-size: cover;
+  color:#eaf2ff;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+}
+
+/* ========== Helpers ========== */
+.aw-inherit {
+  font-size: inherit;
+  line-height: inherit;
+  font-weight: inherit;
+  letter-spacing: inherit;
+  font-family: inherit;
+}
+img, video, canvas, svg { max-width: 100%; height: auto; display: block; }
+
+/* ========== Home centré ========== */
+.stage{ display:grid; place-items:center; min-height: 100svh; min-height: 100vh; height: auto; }
+.home-center{ display:grid; place-items:center; min-height:100svh; }
+
+.canvasWrap, .canvasWrap canvas{
+  width: min(1200px, 95vw);
+  height: min(600px, 60vh);
+  display:block;
+}
+
+/* ========== Logo final (AW) ========== */
+.logoWrap{
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  transform-origin: 50% 60%;
+  animation: emerge 3000ms cubic-bezier(.25,1.25,.5,1) forwards;
+  z-index: 10;
+}
+.finalLogo{
+  width: min(720px, 70vw);
+  height:auto;
+  filter: drop-shadow(0 10px 18px rgba(0,0,0,.35));
+  display:block;
+}
+@keyframes emerge{
+  0%   { opacity:0; transform: scale(0.10); }
+  60%  { opacity:1; transform: scale(1.05); }
+  80%  {           transform: scale(0.97); }
+  100% { opacity:1; transform: scale(1); }
+}
+
+/* ========== Navigation: Burger / Backdrop / Menu (droite) ========== */
+.aw-burger {
+  position: fixed;
+  top: max(16px, env(safe-area-inset-top));
+  right: max(16px, env(safe-area-inset-right));
+  left: auto;
+  z-index: 81;
+  width: 40px; height: 40px; display: grid; place-items: center;
+  background: rgba(0,0,0,0.6); border-radius: 10px; border: 1px solid rgba(255,255,255,0.12);
+}
+.aw-burger span{ width:20px; height:2px; background:#fff; border-radius:2px; display:block; }
+.aw-burger span + span{ margin-top:4px; }
+
+.aw-backdrop{
+  position:fixed; inset:0;
+  background: rgba(0,0,0,.45);
+  opacity:0; pointer-events:none;
+  transition: opacity .25s ease;
+  z-index:79;
+}
+.aw-backdrop.open{ opacity:1; pointer-events:auto; }
+
+.aw-menu{
+  position:fixed; top:0; right:0;
+  height:100dvh; width: 18rem; max-width: 85vw;
+  background: rgba(15,23,42,0.98);
+  color:#fff;
+  padding:16px;
+  transform: translateX(100%);
+  transition: transform .3s ease-in-out;
+  z-index:80;
+  box-shadow: -16px 0 32px rgba(0,0,0,.25);
+  display:flex; flex-direction:column;
+  overflow-y:auto;
+}
+.aw-menu.open{ transform: translateX(0); }
+
+.aw-menu header{ display:flex; align-items:center; justify-content:space-between; margin-bottom:8px; }
+.aw-menu header h2{ font-size:1.125rem; font-weight:700; color:#facc15; letter-spacing:.5px; margin:0; }
+.aw-menu header .close{
+  width:36px; height:36px; border-radius:10px;
+  display:grid; place-items:center;
+  background: rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.15);
+  color:#fff; font-size:1.5rem; line-height:1; cursor:pointer;
+}
+.aw-menu nav a{
+  display:block; padding:10px 6px; border-radius:8px;
+  color:#60a5fa; text-decoration:none; font-weight:500;
+}
+.aw-menu nav a:hover{ background: rgba(255,255,255,0.08); }
+
+.aw-mint { font-weight: 700; }
+.aw-badge { padding: 4px 8px; border-radius: 999px; font-size: 12px; }
+.aw-badge-dark { background: rgba(255,255,255,0.12); }
+.aw-btn-disabled {
+  opacity: .6; cursor: not-allowed; padding: 8px 12px; border-radius: 10px;
+  background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.18);
+}
+
+/* ========== Pages About / Roadmap ========== */
+.aw-page{
+  width:min(1100px, 92vw);
+  margin-inline:auto;
+  padding: 56px 16px;
+}
+
+/* Titre doux en mobile */
+.aw-title{
+  text-align:center;
+  color:#facc15;
+  font-weight:800;
+  letter-spacing:.3px;
+  font-size: clamp(22px, 5vw, 44px);
+  margin: 0 0 22px 0;
+}
+
+/* Texte about fluide + lisible mobile */
+.about-text{
+  max-width: 900px;
+  margin-inline:auto;
+  text-align: center;
+  color:#cfe7ff;
+  font-size: clamp(15px, 3.8vw, 18px);
+  line-height: 1.55;
+  word-break: break-word;
+}
+.about-text b, .about-text strong, .about-text .key{ color:#facc15; font-weight:700; }
+
+.roadmap{ display:grid; justify-items:center; row-gap: 36px; margin-top: 14px; }
+.roadmap .phase{ width:min(900px, 92vw); }
+.roadmap .phase h3{
+  display:inline-flex; align-items:center; gap:.6rem;
+  color:#eaf2ff; font-weight:700;
+  font-size: clamp(18px, 2.3vw, 28px);
+  margin: 6px 0 10px 0;
+}
+.roadmap .phase ul{ list-style:none; padding:0; margin: 8px 0 0 0; text-align:left; }
+.roadmap .phase li{
+  display:flex; gap:.6rem; align-items:flex-start;
+  margin:.28rem 0; color:#cfe7ff;
+  font-size: clamp(14px, 3.6vw, 17px);
+}
+.roadmap .phase li::before{ content:"•"; display:inline-block; margin-top:.45rem; opacity:.6; }
+
+/* ========== Whales en bas (pas d'effet bump) ========== */
+.whalesLayer{
+  position: fixed;
+  inset: 0;
+  pointer-events: none;      /* ne bloque pas les clics */
+  z-index: 8;                /* sous .logoWrap (10), au-dessus du fond */
+}
+.whaleSticker{
+  position: absolute;
+  bottom: -0;                 /* collé en bas */
+  height: 500px;             /* même taille pour alignement */
+  width: auto;
+  object-fit: contain;
+  transform: none !important; /* PAS d'animation/bump */
+  animation: none !important;
+  filter: drop-shadow(0 4px 10px rgba(0,0,0,.25));
+  margin-bottom: 0px;       /* ← ajuste cette valeur pour remonter/descendre */
+}
+.whaleSticker.left  { left: 30px; }
+.whaleSticker.right { right: 30px; }
+
+/* ========== Responsive mobile ========== */
+@media (max-width: 768px) {
+  .canvasWrap, .canvasWrap canvas{ width: 95vw; height: auto; }
+  .finalLogo{ width: 85vw; }
+  .aw-page{ padding: 32px 12px; }
+
+  /* whales un peu plus petites en mobile */
+  .whaleSticker{
+    height: 120px;
+    margin-bottom: 0px;
+  }
+}
+
+/* ===== Waves band behind the stickers ===== */
+.wave-band {
+  position: fixed;            /* stays glued to the bottom of the screen */
+  left: 0; right: 0; bottom: 0;
+  height: 180px;              /* ≈ mid-height of your 320px stickers; tweak if needed */
+  z-index: 6;                 /* < whale stickers (z 20) but > page background */
+  overflow: hidden;
+  pointer-events: none;       /* never blocks clicks */
+}
+
+/* Two parallax layers */
+.wave {
+  position: absolute;
+  left: 0; bottom: 0;
+  width: 200%;                /* we scroll half the width to loop seamlessly */
+  height: 100%;
+  animation: waveMove 12s linear infinite;
+  opacity: .8;
+}
+
+.wave.wave2 {
+  bottom: 8px;                /* slight vertical offset */
+  animation-duration: 18s;    /* slower for parallax effect */
+  opacity: .5;
+}
+
+@keyframes waveMove {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ===== Vagues fluides (plus de crêtes + bleus variés) ===== */
+.wave-band {
+  position: absolute;
+  inset: auto 0 0 0;      /* colle en bas, occupe toute la largeur */
+  height: 220px;          /* ajuste la hauteur visuelle des vagues */
+  overflow: hidden;
+  z-index: 1;             /* derrière les whales collées au bas */
+}
+
+.wave-svg {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;            /* étire sur toute la largeur */
+  height: 100%;
+  display: block;
+}
+
+/* Les whales restent par-dessus les vagues */
+.whalesLayer { z-index: 2; }
+
+/* Optionnel: si tu veux un léger fondu en haut de la bande de vagues */
+.wave-fade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.08), transparent 70%);
+  pointer-events: none;
+  z-index: 1;
+}
